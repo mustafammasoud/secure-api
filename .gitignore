@@ -30,3 +30,5 @@ obj/
 Migrations/*.Designer.cs
 
 *.http
+
+appsettings.Development.json
