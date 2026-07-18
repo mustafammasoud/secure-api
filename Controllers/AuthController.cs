@@ -9,6 +9,8 @@ using Microsoft.IdentityModel.Tokens;
 using SecureAPI.DTOs;
 using SecureAPI.Models;
 using SecureAPI.Services;
+using Microsoft.AspNetCore.Mvc.DataAnnotations;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SecureAPI.Controllers;
 [ApiController]
@@ -45,6 +47,19 @@ public class AuthController :ControllerBase
         return Ok(new {token = result.Token});
 
     }
+
+    [Authorize]
+    [HttpGet("me")]
+    public IActionResult Me()
+  {
+     var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
+                        ?? User.FindFirstValue("sub");
+          
+    var email = User.FindFirstValue(ClaimTypes.Email);
+    var name = User.FindFirstValue(ClaimTypes.Name);
+  
+    return Ok(new {userId , email , name});
+  }
 
   
 }
